@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>    
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0f1e;
+      --surface: #111827;
+      --card: #1a2236;
+      --border: #1e3a5f;
+      --accent: #2d7dd2;
+      --accent2: #56b4e9;
+      --text: #e2e8f0;
+      --muted: #7a93b4;
+      --mono: 'Share Tech Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(10,15,30,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 40px; height: 60px;
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      color: var(--accent2);
+      font-size: 14px;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 13px;
+      font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent2); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 100px 40px 60px;
+      max-width: 800px; margin: 0 auto;
+    }
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 12px; color: var(--accent2);
+      letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 60px);
+      font-weight: 600; line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: var(--accent2); }
+    .hero-sub {
+      font-size: 16px; color: var(--muted);
+      max-width: 480px; margin-bottom: 36px;
+      line-height: 1.8;
+    }
+    .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      padding: 10px 24px; border-radius: 6px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      text-decoration: none; transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+    .btn-primary:hover { background: var(--accent2); border-color: var(--accent2); }
+    .btn-outline { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn-outline:hover { color: var(--text); border-color: var(--muted); }
+
+    /* SECTIONS */
+    section { padding: 80px 40px; max-width: 800px; margin: 0 auto; }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 11px; color: var(--accent2);
+      letter-spacing: 0.18em; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title { font-size: 26px; font-weight: 600; margin-bottom: 10px; }
+    .divider { width: 40px; height: 2px; background: var(--accent); margin-bottom: 32px; }
+
+    /* ABOUT */
+
+    .about-text { color: var(--muted); line-height: 1.9; margin-bottom: 24px; }
+    .about-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px; color: var(--accent2);
+      background: rgba(45,125,210,0.1);
+      border: 1px solid rgba(45,125,210,0.25);
+      padding: 5px 12px; border-radius: 20px;
+    }
+    .education-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #16213e;
+    border: 1px solid #1e4f8a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.education-table th {
+    background: #1a2747;
+    color: #ffffff;
+    padding: 15px;
+    text-align: left;
+}
+
+.education-table td {
+    padding: 15px;
+    border-top: 1px solid #1e4f8a;
+    color: #b8c7e0;
+}
+
+.education-table tr:hover {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.status {
+    color: #66b3ff;
+    border: 1px solid #1e4f8a;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+    
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 18px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .skill-icon { font-size: 20px; margin-bottom: 8px; }
+    .skill-name { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+    .skill-desc { font-size: 11px; color: var(--muted); }
+    .skill-level {
+      margin-top: 10px; height: 3px;
+      background: var(--border); border-radius: 2px; overflow: hidden;
+    }
+    .skill-level-fill { height: 100%; background: var(--accent2); border-radius: 2px; }
+
+    /* PROJECTS */
+    .projects-list { display: flex; flex-direction: column; gap: 14px; }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 22px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 16px; transition: border-color 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent); }
+    .project-name { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .project-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px; color: var(--accent2);
+      background: rgba(45,125,210,0.1);
+      border: 1px solid rgba(45,125,210,0.2);
+      padding: 3px 8px; border-radius: 4px;
+    }
+    .project-link {
+      color: var(--muted); text-decoration: none;
+      font-size: 18px; flex-shrink: 0; transition: color 0.2s;
+    }
+    .project-link:hover { color: var(--accent2); }
+
+    /* CONTACT */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 36px;
+      text-align: center;
+    }
+    .contact-box p { color: var(--muted); margin-bottom: 24px; line-height: 1.8; }
+    .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .contact-link {
+      display: flex; align-items: center; gap: 8px;
+      color: var(--muted); text-decoration: none;
+      font-size: 13px; padding: 9px 18px;
+      border: 1px solid var(--border); border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { color: var(--accent2); border-color: var(--accent); }
+
+    footer {
+      text-align: center; padding: 28px;
+      font-family: var(--mono); font-size: 11px;
+      color: var(--muted); border-top: 1px solid var(--border);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 20px; }
+      .nav-links { gap: 14px; }
+      .hero, section { padding-left: 20px; padding-right: 20px; }
+      .project-card { flex-direction: column; }
+    }
+    </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">KMS</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+ 
+  <div class="hero">
+    <h1><span>Krishia Mae Sario</span></h1>
+    <p class="hero-sub">
+      A 2nd year Information Technology student who loves building websites and learning how things work. Currently growing my skills one project at a time.
+    </p>
+    <div class="btn-row">
+      <a href="#projects" class="btn btn-primary">See My Work</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </div>
+
+  
+  <section id="about">
+    <div class="section-title">About Me</div>
+    <div class="divider"></div>
+    <p class="about-text">
+      I'm currently a BSIT student who enjoys creating websites using HTML and CSS. I'm passionate about technology and always eager to learn new things. Outside of school, I practice by building small personal projects and exploring how the web works.
+    </p>
+    
+    <div class="about-badges">
+      <span class="badge">🎓 BSIT — 2nd Year</span>
+      <span class="badge">📍 Philippines</span>
+      <span class="badge">💻 Web Dev Enthusiast</span>
+      <span class="badge">🔍 Always Learning</span>
+    </div>
+    <section id="education">
+    <h2>Education</h2>
+
+    <table class="education-table">
+        <thead>
+            <tr>
+                <th>Degree / Program</th>
+                <th>School</th>
+                <th>Status</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td><strong>BS Information Technology</strong></td>
+                <td>Davao Del Norte State College</td>
+                <td><span class="status">Present</span></td>
+                <td>
+                    Currently pursuing a degree focused on software
+                    development, web technologies, and computer systems.
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>Humanities and Social Science</strong></td>
+                <td>Panabo City Senior High School</td>
+                <td><span class="status">Completed</span></td>
+                <td>
+                    Completed the HUMSS strand, developing strong 
+                    communication, research, and critical thinking 
+                    skills that contribute to effective 
+                    problem-solving and teamwork.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+  </section>
+
+
+  <section id="skills">
+    <div class="section-title">Skills</div>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">HTML</div>
+        <div class="skill-desc">Page structure & semantic markup</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">CSS</div>
+        <div class="skill-desc">Styling, layouts & responsive design</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:75%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-desc">Basic scripting & interactivity</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:45%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🖥️</div>
+        <div class="skill-name">MS Office</div>
+        <div class="skill-desc">Word, Excel, PowerPoint</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🌱</div>
+        <div class="skill-name">Currently Learning</div>
+        <div class="skill-desc">JavaScript, Git & web basics</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:30%"></div></div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="projects">
+    <div class="section-title">My Projects</div>
+    <div class="divider"></div>
+    <div class="projects-list">
+
+      <div class="project-card">
+        <div>
+          <div class="project-name">Personal Portfolio Website</div>
+          <div class="project-desc">This website — my first portfolio built from scratch using only HTML and CSS. Designed to showcase my work as an IT student.</div>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-name">Simple Calculator</div>
+          <div class="project-desc">A basic calculator built using HTML, CSS, and a little JavaScript. My first hands-on project with JavaScript functions.</div>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">Contact Me</div>
+    <div class="divider"></div>
+    <div class="contact-box">
+      <p>I'm open to internship opportunities, collaborations, or just connecting with fellow tech enthusiasts. Don't hesitate to reach out!</p>
+      <div class="contact-links">
+        <a href="mailto:krishiamaesario00@gmail.com" class="contact-link">✉ Email</a>
+        <a href="https://github.com/krishiamae03" class="contact-link">🐙 GitHub</a>
+        <a href="https://www.facebook.com/krishiamaesario24" class="contact-link">📘 Facebook</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 &nbsp;·&nbsp; Krishia Mae &nbsp;·&nbsp; 2nd Year BSIT Student
+  </footer>
+
+</body>
+</html>
